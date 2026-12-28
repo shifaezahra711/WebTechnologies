@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Validation</title>
+</head>
+<body>
+
+    <h2>Email Validation</h2>
+
+    <input
+        type="text"
+        id="email"
+        placeholder="Enter your email"
+    >
+
+    <p id="message"></p>
+
+    <script>
+
+        let email = document.getElementById("email");
+        let message = document.getElementById("message");
+
+        email.addEventListener("input", function() {
+
+            let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (pattern.test(email.value)) {
+
+                message.textContent = "✓ Valid Email";
+                message.style.color = "green";
+
+            } else {
+
+                message.textContent = "✗ Invalid Email";
+                message.style.color = "red";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
