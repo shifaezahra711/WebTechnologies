@@ -1,0 +1,51 @@
+
+[
+  {
+    "id": 1,
+    "name": "CAROTE 21pcs Non Stick Cookware Set",
+    "price": 99.99,
+    "image": "images/main.jpg",
+    "category": "Kitchen",
+    "description": "21-piece nonstick cookware set with detachable handles."
+  },
+  {
+    "id": 2,
+    "name": "CAROTE Cream Cookware Set",
+    "price": 69.99,
+    "image": "images/cream.jpg",
+    "category": "Kitchen",
+    "description": "Cream-colored nonstick cookware set."
+  },
+  {
+    "id": 3,
+    "name": "Beauty Essentials",
+    "price": 24.99,
+    "image": "images/box2.avif",
+    "category": "Beauty",
+    "description": "Everyday beauty essentials."
+  },
+  {
+    "id": 4,
+    "name": "Home and Kitchen Essentials",
+    "price": 34.99,
+    "image": "images/box3.avif",
+    "category": "Home",
+    "description": "Useful products for your home."
+  },
+  {
+    "id": 5,
+    "name": "Technology Accessories",
+    "price": 49.99,
+    "image": "images/box4.avif",
+    "category": "Technology",
+    "description": "Technology accessories for everyday use."
+  },
+  {
+    "id": 6,
+    "name": "Toys and Games",
+    "price": 19.99,
+    "image": "images/box5.avif",
+    "category": "Toys",
+    "description": "Fun toys and games."
+  }
+]
