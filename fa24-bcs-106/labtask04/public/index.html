@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product API</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .product {
+            background-color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Product List</h1>
+
+    <div id="products">
+        Loading products...
+    </div>
+
+    <script>
+
+        let productContainer =
+            document.getElementById("products");
+
+        // Fetch data from API
+        fetch("/api/products")
+
+            .then(function(response) {
+                return response.json();
+            })
+
+            .then(function(products) {
+
+                productContainer.innerHTML = "";
+
+                products.forEach(function(product) {
+
+                    let div = document.createElement("div");
+
+                    div.className = "product";
+
+                    div.innerHTML = `
+                        <h3>${product.name}</h3>
+                        <p>ID: ${product.id}</p>
+                        <p>Price: Rs. ${product.price}</p>
+                        <p>Category: ${product.category}</p>
+                    `;
+
+                    productContainer.appendChild(div);
+
+                });
+
+            })
+
+            .catch(function(error) {
+
+                productContainer.textContent =
+                    "Error loading products.";
+
+                console.log(error);
+
+            });
+
+    </script>
+
+</body>
+</html>
