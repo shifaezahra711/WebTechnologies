@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register - Amazon</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-container {
+            max-width: 420px;
+            margin: 45px auto;
+            padding: 28px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+        }
+        .auth-container h1 {
+            margin-bottom: 20px;
+            color: #0f1111;
+        }
+        .auth-container input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+        .auth-container button {
+            width: 100%;
+            padding: 12px;
+            background: #ffd814;
+            border: 1px solid #fcd200;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        .auth-container button:hover {
+            background: #f7ca00;
+        }
+        .auth-container label {
+            color: #0f1111;
+        }
+        .auth-container p {
+            color: #333;
+            margin: 12px 0;
+        }
+        .auth-container a {
+            color: #007185;
+            cursor: pointer;
+        }
+        #auth-message {
+            color: #b12704;
+        }
+        .auth-home {
+            text-align: center;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="simple-header">
+    <h2><a href="index.html">Amazon</a></h2>
+    <a href="index.html">Continue Shopping</a>
+</header>
+
+<div class="auth-container">
+    <div id="register-section">
+        <h1>Create Account</h1>
+
+        <form id="register-form">
+            <label>Full Name</label>
+            <input type="text" id="register-name" required>
+
+            <label>Email</label>
+            <input type="email" id="register-email" required>
+
+            <label>Password</label>
+            <input type="password" id="register-password" minlength="6" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already have an account? <a id="show-login">Login</a></p>
+    </div>
+
+    <div id="login-section" hidden>
+        <h1>Login</h1>
+
+        <form id="login-form">
+            <label>Email</label>
+            <input type="email" id="login-email" required>
+
+            <label>Password</label>
+            <input type="password" id="login-password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>New customer? <a id="show-register">Create an account</a></p>
+    </div>
+
+    <p id="auth-message"></p>
+</div>
+
+<script>
+const API = "http://localhost:5000/api";
+
+const registerSection = document.getElementById("register-section");
+const loginSection = document.getElementById("login-section");
+const message = document.getElementById("auth-message");
+
+document.getElementById("show-login").addEventListener("click", () => {
+    registerSection.hidden = true;
+    loginSection.hidden = false;
+    message.textContent = "";
+});
+
+document.getElementById("show-register").addEventListener("click", () => {
+    loginSection.hidden = true;
+    registerSection.hidden = false;
+    message.textContent = "";
+});
+
+document.getElementById("register-form").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const body = {
+        name: document.getElementById("register-name").value.trim(),
+        email: document.getElementById("register-email").value.trim(),
+        password: document.getElementById("register-password").value
+    };
+
+    try {
+        const response = await fetch(`${API}/auth/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.message);
+
+        message.style.color = "green";
+        message.textContent = "Account created! Please login.";
+
+        registerSection.hidden = true;
+        loginSection.hidden = false;
+    } catch (error) {
+        message.style.color = "#b12704";
+        message.textContent = error.message;
+    }
+});
+
+document.getElementById("login-form").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const body = {
+        email: document.getElementById("login-email").value.trim(),
+        password: document.getElementById("login-password").value
+    };
+
+    try {
+        const response = await fetch(`${API}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.message);
+
+        sessionStorage.setItem("token", data.token);
+        sessionStorage.setItem("user", JSON.stringify(data.user));
+
+        message.style.color = "green";
+        message.textContent = "Login successful!";
+
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 800);
+    } catch (error) {
+        message.style.color = "#b12704";
+        message.textContent = error.message;
+    }
+});
+</script>
+
+</body>
+</html>
