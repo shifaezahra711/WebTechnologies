@@ -1,0 +1,68 @@
+<header>
+
+<div class="cart-notification">
+    <% if (flash.success.length > 0) { %>
+        <p class="success-message"><%= flash.success[0] %></p>
+    <% } %>
+
+    <% if (flash.error.length > 0) { %>
+        <p class="error-message"><%= flash.error[0] %></p>
+    <% } %>
+</div>
+
+<div class="navbar">
+    <div class="nav-logo border">
+        <div class="logo">
+            <a href="https://www.amazon.com"></a>
+        </div>
+    </div>
+
+    <div class="nav-address border">
+        <p class="add-first">Deliver to</p>
+        <div class="add-icon">
+            <i class="fa-solid fa-location-dot"></i>
+            <p class="add-second">Pakistan</p>
+        </div>
+    </div>
+
+    <div class="nav-search">
+        <select class="search-select">
+            <option>All</option>
+        </select>
+        <input class="search-input" placeholder="Search Amazon">
+        <div class="search-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+    </div>
+
+    <div class="sign-in border">
+        <p><span id="sign-span">Hello,Shifa</span></p>
+        <p class="nav-left"><span>Accounts & Lists</span></p>
+    </div>
+
+    <div class="nav-returns border">
+        <p><span>Returns</span></p>
+        <p class="orders"><span>& Orders</span></p>
+    </div>
+
+    <a href="/cart" class="nav-cart border">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <p><span id="cart-span">Cart (<%= cartCount %>)</span></p>
+    </a>
+</div>
+
+<div class="nav-panel">
+    <i class="fa-solid fa-bars-staggered"></i>
+    All
+    <div class="Panel">
+        <a href="https://www.primevideo.com">Prime Video</a>
+        <span><a href="#">Nida's Amazon.com</a></span>
+        <a href="#">Coupon</a>
+        <a href="#">Customer Service</a>
+        <a href="#">Browsing History</a>
+        <a href="#">Todays Deals</a>
+        <a href="#">Registory</a>
+    </div>
+</div>
+
+</header>

@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> - Amazon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <%- include("partials/header") %>
+
+    <main class="pp-page">
+
+        <nav class="pp-breadcrumb">
+            <a href="/">Home</a>
+            <span> &rsaquo; </span>
+            <%= product.category %>
+        </nav>
+
+        <div class="pp-layout">
+
+            <section class="pp-gallery">
+                <div class="pp-main">
+                    <img
+                        class="pp-main-img"
+                        src="/images/<%= product.image %>"
+                        alt="<%= product.name %>"
+                        style="display:block; width:100%; height:auto; max-height:500px; object-fit:contain;"
+                    >
+                </div>
+            </section>
+
+            <section class="pp-info">
+
+                <h1 class="pp-title"><%= product.name %></h1>
+
+                <p class="pp-subtitle">
+                    Category: <%= product.category %>
+                </p>
+
+                <div class="pp-rating">
+                    <span>4.5</span>
+                    <span class="pp-stars">★★★★★</span>
+                </div>
+
+                <hr class="pp-divider">
+
+                <div class="pp-price">
+                    <span>Rs. <%= product.price %></span>
+                </div>
+
+                <p class="pp-stock">
+                    <%= product.stock > 0 ? "In Stock" : "Out of Stock" %>
+                </p>
+
+                <div class="pp-about">
+                    <h2>About this item</h2>
+                    <ul>
+                        <li>Product: <%= product.name %></li>
+                        <li>Category: <%= product.category %></li>
+                        <li>Price: Rs. <%= product.price %></li>
+                        <li>Available Stock: <%= product.stock %></li>
+                    </ul>
+                </div>
+
+            </section>
+
+            <aside class="pp-buybox">
+
+                <div class="pp-box-price">
+                    Rs. <%= product.price %>
+                </div>
+
+                <p class="pp-box-text">
+                    Delivery available in Pakistan
+                </p>
+
+                <div class="pp-stock">
+                    <%= product.stock > 0 ? "In Stock" : "Out of Stock" %>
+                </div>
+
+                <% if (product.stock > 0) { %>
+
+                    <form action="/cart/add/<%= product._id %>" method="POST">
+
+                        <select class="pp-qty" name="qty">
+                            <% for (let i = 1; i <= Math.min(4, product.stock); i++) { %>
+                                <option value="<%= i %>">
+                                    Quantity: <%= i %>
+                                </option>
+                            <% } %>
+                        </select>
+
+                        <button class="pp-btn pp-btn-cart" type="submit">
+                            Add to Cart
+                        </button>
+
+                    </form>
+
+                <% } else { %>
+
+                    <button class="pp-btn pp-btn-outline" disabled>
+                        Currently Unavailable
+                    </button>
+
+                <% } %>
+
+                <hr class="pp-divider">
+
+                <p>Ships from: Amazon</p>
+                <p>Sold by: Amazon</p>
+                <p>Returns: 30-day refund / replacement</p>
+
+            </aside>
+
+        </div>
+
+        <a href="/">Continue Shopping</a>
+
+    </main>
+
+    <%- include("partials/footer") %>
+
+</body>
+</html>
